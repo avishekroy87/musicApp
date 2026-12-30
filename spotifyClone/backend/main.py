@@ -19,7 +19,13 @@ app = FastAPI(
 
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["http://localhost:5173", "http://localhost:5174", "http://localhost:3000"],
+    allow_origin_regex=r"https://.*\.devtunnels\.ms",
+    allow_origins=[
+        "http://localhost:5173",
+        "http://localhost:5174",
+        "http://127.0.0.1:8001",
+        "http://127.0.0.1:8010",
+    ],
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],

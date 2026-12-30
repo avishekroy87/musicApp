@@ -2,6 +2,7 @@ import { useState, useEffect, useCallback } from 'react';
 import Sidebar from './components/Sidebar';
 import MainContent from './components/MainContent';
 import Player from './components/Player';
+import SupaApp from './components/SupaApp';
 import { api } from './api';
 import './App.css';
 
@@ -116,7 +117,7 @@ export default function App() {
         <div className="error-icon">⚠️</div>
         <h2>Cannot connect to backend</h2>
         <p className="error-detail">{error}</p>
-        <p className="error-hint">Make sure FastAPI is running on <code>http://localhost:8000</code></p>
+        <p className="error-hint">Make sure FastAPI is running on <code>http://127.0.0.1:8001</code></p>
         <button className="retry-btn" onClick={loadData}>Retry</button>
       </div>
     );
@@ -154,6 +155,8 @@ export default function App() {
           setRepeat={setRepeat}
         />
       )}
+
+      <SupaApp />
     </div>
   );
 }
